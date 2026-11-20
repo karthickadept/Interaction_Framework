@@ -1,0 +1,59 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerInput : MonoBehaviour
+{
+    public InputSystem_Actions playerInputAction;
+    public Vector2 moveInput, lookDelta;
+    public float movementSpeed = 5f;
+    public float turnSpeed = 120f;
+    public float yawDelta;
+    public Rigidbody rb;
+    private void Awake()
+    {
+        playerInputAction = new InputSystem_Actions();
+    }
+    private void OnEnable()
+    {
+        playerInputAction.Player.Enable();
+    }
+
+    private void OnDisable()
+    {
+        playerInputAction.Player.Disable();
+    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        moveInput = playerInputAction.Player.Move.ReadValue<Vector2>();
+        lookDelta = playerInputAction.Player.Look.ReadValue<Vector2>();
+        yawDelta += lookDelta.x * turnSpeed * Time.deltaTime;
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 velocity = rb.rotation * Vector3.right * moveInput.x + rb.rotation * Vector3.forward * moveInput.y;
+        if(velocity.sqrMagnitude > 1)
+        {
+            velocity.Normalize();
+        }
+
+        Vector3 targetVelocity = velocity * movementSpeed;
+        rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
+
+        if(Mathf.Abs(yawDelta) > 0.0001f)
+        {
+            Quaternion turnValue = Quaternion.Euler(0, yawDelta, 0);
+            rb.MoveRotation(turnValue * rb.rotation);
+            yawDelta = 0f;
+        }
+
+        
+    }
+}
