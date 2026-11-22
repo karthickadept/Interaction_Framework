@@ -1,4 +1,4 @@
-using UnityEditor.PackageManager;
+using System;
 using UnityEngine;
 
 public class CameraDataCollector : MonoBehaviour
@@ -6,9 +6,9 @@ public class CameraDataCollector : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private LayerMask interactableMask;
     [SerializeField] private float interactableDetectionRange;
-    [SerializeField] private IInteractable currentInteractable, previousInteractable;
+    private IInteractable currentInteractable, previousInteractable;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         currentInteractable = null;
@@ -26,15 +26,35 @@ public class CameraDataCollector : MonoBehaviour
                 if (hitInfo.collider != null && hitInfo.transform != null && hitInfo.transform.gameObject.activeInHierarchy)
                 {
                     currentInteractable = hitInfo.transform.GetComponent<IInteractable>();
-                    Debug.Log("Current Interactable.." + currentInteractable);
-                    Debug.Log("Previous Interactable.." + previousInteractable);
+                    if (currentInteractable == null)
+                    {
+                        if(hitInfo.transform.parent != null)
+                        {
+                            currentInteractable = hitInfo.transform.GetComponentInParent<IInteractable>();
+                        }
+                        else if (hitInfo.transform.parent == null && hitInfo.transform.childCount > 0)
+                        {
+                            currentInteractable = hitInfo.transform.GetComponentInChildren<IInteractable>();
+                        }
+                        
+                    }
                 }
             }
         }
         if (previousInteractable != currentInteractable)
         {
+            TargetChanged(currentInteractable, previousInteractable);
             previousInteractable = currentInteractable;
-            Debug.Log("Previous Interactable.." + previousInteractable);
+        }
+    }
+
+    public event Action<IInteractable, IInteractable> onTargetChanged;
+
+    public void TargetChanged(IInteractable currentTarget, IInteractable previousTarget)
+    {
+        if(onTargetChanged != null)
+        {
+            onTargetChanged(currentTarget,previousTarget);
         }
     }
 }
