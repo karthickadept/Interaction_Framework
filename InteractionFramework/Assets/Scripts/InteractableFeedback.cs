@@ -12,18 +12,22 @@ public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
 
     private void Awake()
     {
-        originalMaterialArray = highlightMaterialArray = new Material[15];
-        highlightMaterialArray[0] = highlightMaterial;
-
-        thisObjectInteractable = transform.GetComponent<IInteractable>();
-        cameraDataCollector = FindFirstObjectByType<CameraDataCollector>();
-        if (transform.parent != null) {
+       
+        if (transform.parent != null)
+        {
             meshRenderer = GetComponentInParent<MeshRenderer>();
         }
         else
         {
             meshRenderer = GetComponent<MeshRenderer>();
         }
+        originalMaterialArray = new Material[meshRenderer.materials.Length];
+        highlightMaterialArray = new Material[meshRenderer.materials.Length];
+        highlightMaterialArray[0] = highlightMaterial;
+
+        thisObjectInteractable = transform.GetComponent<IInteractable>();
+        cameraDataCollector = FindFirstObjectByType<CameraDataCollector>();
+       
         originalMaterialArray = meshRenderer.materials;
 
         Debug.Log("Renderer found: " + meshRenderer);
@@ -72,7 +76,7 @@ Debug.Log("Highlight material: " + highlightMaterial);
         {
             Debug.Log("HIGHLIGHT ON: " + current);
         }
-        else if (thisObjectInteractable == previous)
+        else if (thisObjectInteractable == previous)  
         {
             Debug.Log("HIGHLIGHT OFF: " + previous);
         }
