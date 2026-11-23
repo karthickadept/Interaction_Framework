@@ -36,7 +36,6 @@ public class CameraDataCollector : MonoBehaviour
                         {
                             currentInteractable = hitInfo.transform.GetComponentInChildren<IInteractable>();
                         }
-                        
                     }
                 }
             }

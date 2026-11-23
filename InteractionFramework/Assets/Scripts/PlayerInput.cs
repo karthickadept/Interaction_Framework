@@ -16,26 +16,19 @@ public class PlayerInput : MonoBehaviour
     private void OnEnable()
     {
         playerInputAction.Player.Enable();
+        playerInputAction.Player.Interact.performed += Interact;
     }
 
     private void OnDisable()
     {
         playerInputAction.Player.Disable();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
         moveInput = playerInputAction.Player.Move.ReadValue<Vector2>();
         lookDelta = playerInputAction.Player.Look.ReadValue<Vector2>();
         yawDelta += lookDelta.x * turnSpeed * Time.deltaTime;
     }
-
     private void FixedUpdate()
     {
         Vector3 velocity = rb.rotation * Vector3.right * moveInput.x + rb.rotation * Vector3.forward * moveInput.y;
@@ -53,7 +46,10 @@ public class PlayerInput : MonoBehaviour
             rb.MoveRotation(turnValue * rb.rotation);
             yawDelta = 0f;
         }
+    }
 
-        
+    void Interact(InputAction.CallbackContext context)
+    {
+        Debug.Log("Interacted");
     }
 }
