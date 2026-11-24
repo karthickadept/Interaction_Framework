@@ -15,12 +15,17 @@ public class InteractionHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        playerInput.OnInteractRequested += OnInteractInput;
+        if (playerInput != null) {
+            playerInput.OnInteractRequested += OnInteractInput;
+        }
     }
 
     private void OnDisable()
     {
-        playerInput.OnInteractRequested -= OnInteractInput;
+        if (playerInput != null)
+        {
+            playerInput.OnInteractRequested -= OnInteractInput;
+        }
     }
     void Start()
     {
@@ -33,10 +38,13 @@ public class InteractionHandler : MonoBehaviour
 
     public void OnInteractInput()
     {
-        objectToInteract = cameraDataCollector.GetCurrentInteractable();
-        if(objectToInteract != null && objectToInteract.IsAvailable)
-        {
-            Debug.Log("Interact Input Received");
+        if (cameraDataCollector != null) {
+            objectToInteract = cameraDataCollector.GetCurrentInteractable();
+            if (objectToInteract != null && objectToInteract.IsAvailable)
+            {
+                objectToInteract.OnInteract();
+                Debug.Log("Interact Input Received");
+            }
         }
     }
 }

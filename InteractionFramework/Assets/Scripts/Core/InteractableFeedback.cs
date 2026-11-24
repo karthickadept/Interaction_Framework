@@ -44,6 +44,10 @@ public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
     private void OnDisable()
     {
         cameraDataCollector.onTargetChanged -= OnInteractFeedback;
+        foreach (RendererData data in meshRenderers)
+        {
+            data.thisRenderer.sharedMaterials = data.originalMaterialArray;
+        }
     }
     public void OnInteractFeedback(IInteractable current, IInteractable previous)
     {
