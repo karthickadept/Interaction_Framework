@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,18 +10,21 @@ public class PlayerInput : MonoBehaviour
     public float turnSpeed = 120f;
     public float yawDelta;
     public Rigidbody rb;
+
+    public event Action OnInteractRequested;
     private void Awake()
     {
         playerInputAction = new InputSystem_Actions();
     }
     private void OnEnable()
     {
+        playerInputAction.Player.Interact.performed += OnInteracted;
         playerInputAction.Player.Enable();
-        playerInputAction.Player.Interact.performed += Interact;
     }
 
     private void OnDisable()
     {
+        playerInputAction.Player.Interact.performed -= OnInteracted;
         playerInputAction.Player.Disable();
     }
     void Update()
@@ -48,8 +52,11 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
-    void Interact(InputAction.CallbackContext context)
+    public void OnInteracted(InputAction.CallbackContext context)
     {
-        Debug.Log("Interacted");
+        if(OnInteractRequested != null)
+        {
+            OnInteractRequested();
+        }
     }
 }

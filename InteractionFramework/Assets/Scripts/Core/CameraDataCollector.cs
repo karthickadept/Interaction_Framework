@@ -56,4 +56,9 @@ public class CameraDataCollector : MonoBehaviour
             onTargetChanged(currentTarget,previousTarget);
         }
     }
+
+    public IInteractable GetCurrentInteractable()
+    {
+        return currentInteractable;
+    }
 }

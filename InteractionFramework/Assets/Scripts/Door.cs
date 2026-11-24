@@ -1,7 +1,13 @@
 using UnityEngine;
 
-public class InteractionHandler : MonoBehaviour
+public class Door : MonoBehaviour, IInteractable
 {
+    [SerializeField] private bool isAvailable = true;
+
+    public bool IsAvailable 
+    { 
+        get {  return isAvailable; } 
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,5 +18,10 @@ public class InteractionHandler : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void OnInteract()
+    {
+
     }
 }
