@@ -22,6 +22,12 @@ public class Door : MonoBehaviour, IInteractable
 
     public void OnInteract()
     {
-
+        if (isAvailable)
+        {
+            Debug.Log("Door is Opened");
+        }
+        else {
+            Debug.Log("Door is Locked");
+        }
     }
 }
