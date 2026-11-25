@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class InteractionHandler : MonoBehaviour
 {
@@ -27,15 +26,6 @@ public class InteractionHandler : MonoBehaviour
             playerInput.OnInteractRequested -= OnInteractInput;
         }
     }
-    void Start()
-    {
-        
-    }
-    void Update()
-    {
-        
-    }
-
     public void OnInteractInput()
     {
         if (cameraDataCollector != null) {
@@ -43,7 +33,6 @@ public class InteractionHandler : MonoBehaviour
             if (objectToInteract != null && objectToInteract.IsAvailable)
             {
                 objectToInteract.OnInteract();
-                Debug.Log("Interact Input Received");
             }
         }
     }

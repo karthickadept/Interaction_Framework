@@ -6,8 +6,10 @@ public class CameraDataCollector : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private LayerMask interactableMask;
     [SerializeField] private float interactableDetectionRange;
-    private IInteractable currentInteractable, previousInteractable;
+    private IInteractable currentInteractable;
+    private IInteractable previousInteractable;
 
+    public event Action<IInteractable, IInteractable> onTargetChanged;
 
     void Start()
     {
@@ -15,7 +17,6 @@ public class CameraDataCollector : MonoBehaviour
         previousInteractable = null;
     }
 
-    // Update is called once per frame
     void Update()
     {
         currentInteractable = null;
@@ -23,7 +24,7 @@ public class CameraDataCollector : MonoBehaviour
         {
             if (((1 << hitInfo.collider.gameObject.layer) & interactableMask) != 0)
             {
-                if (hitInfo.collider != null && hitInfo.transform != null && hitInfo.transform.gameObject.activeInHierarchy)
+                if (hitInfo.transform != null && hitInfo.transform.gameObject.activeInHierarchy)
                 {
                     currentInteractable = hitInfo.transform.GetComponent<IInteractable>();
                     if (currentInteractable == null)
@@ -46,9 +47,7 @@ public class CameraDataCollector : MonoBehaviour
             previousInteractable = currentInteractable;
         }
     }
-
-    public event Action<IInteractable, IInteractable> onTargetChanged;
-
+    
     public void TargetChanged(IInteractable currentTarget, IInteractable previousTarget)
     {
         if(onTargetChanged != null)

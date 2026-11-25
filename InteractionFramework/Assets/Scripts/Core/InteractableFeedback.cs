@@ -1,17 +1,13 @@
-using UnityEditor;
 using UnityEngine;
 using System.Collections.Generic;
 
 public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
 {
-    
     private IInteractable thisObjectInteractable;
     private CameraDataCollector cameraDataCollector;
     public List<RendererData> meshRenderers;
     [SerializeField] private Material highlightMaterial;
-
-   
-
+       
     private void Awake()
     {
         thisObjectInteractable = transform.GetComponent<IInteractable>();
@@ -73,9 +69,9 @@ public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
         if(renderer != null)
         {
             data.thisRenderer = renderer;
-            data.originalMaterialArray = data.thisRenderer.materials;
-            data.highlightMaterialArray = data.thisRenderer.materials;
-            data.originalMaterialArray = data.thisRenderer.materials;
+            data.originalMaterialArray = data.thisRenderer.sharedMaterials;
+            data.highlightMaterialArray = data.thisRenderer.sharedMaterials;
+            data.originalMaterialArray = data.thisRenderer.sharedMaterials;
             data.highlightMaterialArray[0] = highlightMaterial;
         }
         return data;
