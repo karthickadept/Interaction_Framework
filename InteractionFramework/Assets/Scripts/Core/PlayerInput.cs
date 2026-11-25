@@ -26,6 +26,7 @@ public class PlayerInput : MonoBehaviour
     {
         playerInputAction.Player.Interact.performed -= OnInteracted;
         playerInputAction.Player.Disable();
+        playerInputAction.Dispose();
     }
     void Update()
     {

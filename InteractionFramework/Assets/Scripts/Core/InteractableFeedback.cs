@@ -15,31 +15,36 @@ public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
         if (transform.GetComponent<Renderer>() != null) {
             meshRenderers.Add(GetRendererData(transform.GetComponent<Renderer>()));
             if (transform.childCount > 0) {
-                foreach (Transform child in transform.GetComponentsInChildren<Transform>())
+                foreach(Renderer renderer in transform.GetComponentsInChildren<Renderer>())
                 {
-                    meshRenderers.Add(GetRendererData(child.GetComponent<Renderer>()));
+                    meshRenderers.Add(GetRendererData(renderer));
                 }
             }
         }
         else
         {
-            foreach(Transform child in transform.GetComponentsInChildren<Transform>())
+            foreach (Renderer renderer in transform.GetComponentsInChildren<Renderer>())
             {
-                meshRenderers.Add(GetRendererData(child.GetComponent<Renderer>()));
+                meshRenderers.Add(GetRendererData(renderer));
             }
-            meshRenderers.RemoveAt(0);
         }
         cameraDataCollector = FindFirstObjectByType<CameraDataCollector>();
     }
 
     private void OnEnable()
     {
-        cameraDataCollector.onTargetChanged += OnInteractFeedback;
+        if (cameraDataCollector != null)
+        {
+            cameraDataCollector.onTargetChanged += OnInteractFeedback;
+        }
     }
 
     private void OnDisable()
     {
-        cameraDataCollector.onTargetChanged -= OnInteractFeedback;
+        if(cameraDataCollector != null)
+        {
+            cameraDataCollector.onTargetChanged -= OnInteractFeedback;
+        }
         foreach (RendererData data in meshRenderers)
         {
             data.thisRenderer.sharedMaterials = data.originalMaterialArray;
@@ -70,8 +75,7 @@ public class InteractableFeedback : MonoBehaviour, IInteractableFeedback
         {
             data.thisRenderer = renderer;
             data.originalMaterialArray = data.thisRenderer.sharedMaterials;
-            data.highlightMaterialArray = data.thisRenderer.sharedMaterials;
-            data.originalMaterialArray = data.thisRenderer.sharedMaterials;
+            data.highlightMaterialArray = (Material[])data.originalMaterialArray.Clone();
             data.highlightMaterialArray[0] = highlightMaterial;
         }
         return data;

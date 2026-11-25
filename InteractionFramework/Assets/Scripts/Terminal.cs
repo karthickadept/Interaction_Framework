@@ -10,13 +10,6 @@ public class Terminal : MonoBehaviour, IInteractable
     }
     public void OnInteract()
     {
-        if (isAvailable)
-        {
-            Debug.Log("Terminal is Accessed");
-        }
-        else
-        {
-            Debug.Log("Terminal is Locked");
-        }
+        Debug.Log("Terminal is Accessed");
     }
 }

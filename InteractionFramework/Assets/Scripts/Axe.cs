@@ -10,14 +10,7 @@ public class Axe : MonoBehaviour, IInteractable
     }
     public void OnInteract()
     {
-        if (isAvailable)
-        {
-            Debug.Log("Axe is Collected");
-            isAvailable = false;
-        }
-        else
-        {
-            Debug.Log("Axe is Locked");
-        }
+        Debug.Log("Axe is Collected");
+        isAvailable = false;
     }
 }
