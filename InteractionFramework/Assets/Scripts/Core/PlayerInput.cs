@@ -26,7 +26,6 @@ public class PlayerInput : MonoBehaviour
     {
         playerInputAction.Player.Interact.performed -= OnInteracted;
         playerInputAction.Player.Disable();
-        playerInputAction.Dispose();
     }
     void Update()
     {
@@ -59,5 +58,10 @@ public class PlayerInput : MonoBehaviour
         {
             OnInteractRequested();
         }
+    }
+
+    private void OnDestroy()
+    {
+        playerInputAction.Dispose();
     }
 }
