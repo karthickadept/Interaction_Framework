@@ -3,6 +3,7 @@ using UnityEngine;
 public class Terminal : MonoBehaviour, IInteractable
 {
     [SerializeField] private bool isAvailable = true;
+    
 
     public bool IsAvailable
     {

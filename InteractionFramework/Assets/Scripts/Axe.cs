@@ -12,5 +12,6 @@ public class Axe : MonoBehaviour, IInteractable
     {
         Debug.Log("Axe is Collected");
         isAvailable = false;
+        transform.gameObject.SetActive(false);
     }
 }

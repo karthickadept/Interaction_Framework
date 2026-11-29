@@ -8,8 +8,12 @@ public class PlayerInput : MonoBehaviour
     public Vector2 moveInput, lookDelta;
     public float movementSpeed = 5f;
     public float turnSpeed = 120f;
+    public float headSpeed = 120f;
     public float yawDelta;
+    public float pitchDelta;
     public Rigidbody rb;
+    public Camera mainCamera;
+    public float currentPitchData;
 
     public event Action OnInteractRequested;
     private void Awake()
@@ -32,6 +36,7 @@ public class PlayerInput : MonoBehaviour
         moveInput = playerInputAction.Player.Move.ReadValue<Vector2>();
         lookDelta = playerInputAction.Player.Look.ReadValue<Vector2>();
         yawDelta += lookDelta.x * turnSpeed * Time.deltaTime;
+        pitchDelta += lookDelta.y * headSpeed * Time.deltaTime;
     }
     private void FixedUpdate()
     {
@@ -49,6 +54,14 @@ public class PlayerInput : MonoBehaviour
             Quaternion turnValue = Quaternion.Euler(0, yawDelta, 0);
             rb.MoveRotation(turnValue * rb.rotation);
             yawDelta = 0f;
+        }
+        if(Mathf.Abs(pitchDelta) > 0.0001f)
+        {
+            currentPitchData += pitchDelta;
+            currentPitchData = Mathf.Clamp(currentPitchData, -80f, 80f);
+            Quaternion headTurnValue = Quaternion.Euler(currentPitchData, 0, 0);
+            mainCamera.transform.localRotation = headTurnValue;
+            pitchDelta = 0f;
         }
     }
 
