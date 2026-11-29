@@ -30,7 +30,7 @@ public class InteractionHandler : MonoBehaviour
     {
         if (cameraDataCollector != null) {
             objectToInteract = cameraDataCollector.GetCurrentInteractable();
-            if (objectToInteract != null && objectToInteract.IsAvailable)
+            if (objectToInteract != null && objectToInteract.IsAvailable && objectToInteract.IsConfigurationValid)
             {
                 objectToInteract.OnInteract();
             }

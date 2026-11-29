@@ -38,6 +38,10 @@ public class CameraDataCollector : MonoBehaviour
                             currentInteractable = hitInfo.transform.GetComponentInChildren<IInteractable>();
                         }
                     }
+                    if (currentInteractable != null && !currentInteractable.IsConfigurationValid)
+                    {
+                        currentInteractable = null;
+                    }
                 }
             }
         }

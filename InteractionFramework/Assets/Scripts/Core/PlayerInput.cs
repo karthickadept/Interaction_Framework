@@ -8,7 +8,7 @@ public class PlayerInput : MonoBehaviour
     public Vector2 moveInput, lookDelta;
     public float movementSpeed = 5f;
     public float turnSpeed = 120f;
-    public float headSpeed = 120f;
+    public float headSpeed = 80f;
     public float yawDelta;
     public float pitchDelta;
     public Rigidbody rb;
