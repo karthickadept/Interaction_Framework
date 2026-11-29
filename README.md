@@ -90,7 +90,7 @@ Future versions may explore additional hierarchy arrangements, more configurable
 ## Documentation
 
 - [Architecture](Documentation/Architecture.md)
-- [Design Decisions](Documentation/Design-Decisions.md)
+- [Design Decisions](Documentation/DesignDecisions.md)
 - [Testing](Documentation/Testing.md)
 - [Credits](Documentation/Credits.md)
 
