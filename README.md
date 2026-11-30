@@ -10,6 +10,23 @@ The main goal was to create a framework that is easy to understand, configure, a
 
 The framework separates target detection, visual feedback, player input, interaction execution, and UI presentation into independent components.
 
+## Demo
+
+Watch the project showcase to see the interaction framework in action.
+
+"▶ Watch GP01 – Unity Interaction Framework Showcase" (https://youtu.be/_wXCnaBypiM)
+
+Demonstrated Features
+
+- Camera-based object detection
+- Visual highlighting of interactable objects
+- HUD feedback for target selection and interaction availability
+- Axe collection and interaction handling
+- Terminal interaction and door unlocking
+- Door state transition and opening behaviour
+
+The showcase demonstrates the framework's core functionality through a small gameplay environment.
+
 ## Features
 
 - Camera-centred interaction detection using Raycasting.
